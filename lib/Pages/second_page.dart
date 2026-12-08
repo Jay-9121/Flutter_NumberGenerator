@@ -38,13 +38,15 @@ class _SecondPageState extends State<SecondPage> {
   // Check selected number
   void checkAnswer(int number) {
 
-    if (number == max(number1, number2)) {
-      correct++;
-    } else {
-      incorrect++;
-    }
+    if (gameOver) return;
 
     setState(() {
+
+      if (number == max(number1, number2)) {
+        correct++;
+      } else {
+        incorrect++;
+      }
 
       if (round == 10) {
         gameOver = true;
@@ -72,11 +74,13 @@ class _SecondPageState extends State<SecondPage> {
 
     return Scaffold(
 
+      backgroundColor: const Color(0xFFFFF9E6),
+
       appBar: AppBar(
         title: const Text("Number Generator"),
         centerTitle: true,
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.amber,
+        foregroundColor: Colors.black,
       ),
 
       body: Padding(
@@ -140,18 +144,33 @@ class _SecondPageState extends State<SecondPage> {
 
                   const SizedBox(height: 25),
 
-                  Text(
-                    correct >= 7 ? "YOU WON!" : "YOU LOST!",
-                    style: const TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
+                  if (correct >= 7)
+                    const Text(
+                      "YOU WON!",
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.green,
+                      ),
+                    )
+                  else
+                    const Text(
+                      "YOU LOST!",
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red,
+                      ),
                     ),
-                  ),
 
                   const SizedBox(height: 25),
 
                   ElevatedButton(
                     onPressed: restartGame,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.amber,
+                      foregroundColor: Colors.black,
+                    ),
                     child: const Text("Play Again"),
                   ),
 
@@ -171,8 +190,8 @@ class _SecondPageState extends State<SecondPage> {
       onPressed: () => checkAnswer(number),
 
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.amber,
+        foregroundColor: Colors.black,
         minimumSize: const Size(130, 130),
 
         shape: RoundedRectangleBorder(
