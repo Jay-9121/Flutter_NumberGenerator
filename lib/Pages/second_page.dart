@@ -74,7 +74,7 @@ class _SecondPageState extends State<SecondPage> {
 
     return Scaffold(
 
-      backgroundColor: const Color(0xFFFFF9E6),
+      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
 
       appBar: AppBar(
         title: const Text("Number Generator"),
